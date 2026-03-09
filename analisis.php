@@ -4,7 +4,9 @@
  * Semua logic JS ada di assets/js/analisis/*.js (ES6 modules)
  */
 $page_title = 'Inventory Analysis';
-require_once __DIR__ . '/includes/header.php';
+if (!defined('LPP_PARTIAL')) {
+    require_once __DIR__ . '/includes/header.php';
+}
 ?>
 
 <link rel="stylesheet" href="assets/css/analisis_new.css">
@@ -281,4 +283,4 @@ require_once __DIR__ . '/includes/header.php';
 <!-- Load JS modules — HARUS type="module" agar import/export bekerja -->
 <script type="module" src="assets/js/analisis/app.js"></script>
 
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+<?php if (!defined('LPP_PARTIAL')) { require_once __DIR__ . '/includes/footer.php'; } ?>

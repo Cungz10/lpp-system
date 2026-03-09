@@ -40,19 +40,19 @@ $current_user = getCurrentUser();
         <div class="sidebar-menu">
             <div class="menu-label">MENU UTAMA</div>
             <div class="menu-item <?= $current_page == 'index.php' ? 'active' : '' ?>">
-                <a href="index.php<?= $selected_cabang ? '?cabang=' . $selected_cabang : '' ?>" data-title="Dashboard">
+                <a href="#dashboard" data-title="Dashboard" data-page="dashboard" onclick="loadPage('dashboard')">
                     <span class="menu-icon"><i class="fa-solid fa-house"></i></span>
                     <span class="menu-text">Dashboard</span>
                 </a>
             </div>
             <div class="menu-item <?= $current_page == 'analisis.php' ? 'active' : '' ?>">
-                <a href="analisis.php" data-title="Analisis">
+                <a href="#analisis" data-title="Analisis" data-page="analisis" onclick="loadPage('analisis')">
                     <span class="menu-icon"><i class="fa-solid fa-chart-line"></i></span>
                     <span class="menu-text">Analisis</span>
                 </a>
             </div>
             <div class="menu-item <?= $current_page == 'comparison.php' ? 'active' : '' ?>">
-                <a href="comparison.php<?= $selected_cabang ? '?cabang=' . $selected_cabang : '' ?>" data-title="Comparison">
+                <a href="#comparison" data-title="Comparison" data-page="comparison" onclick="loadPage('comparison')">
                     <span class="menu-icon"><i class="fa-solid fa-code-compare"></i></span>
                     <span class="menu-text">Comparison</span>
                 </a>
@@ -66,20 +66,20 @@ $current_user = getCurrentUser();
 
             <div class="menu-label">MANAJEMEN</div>
             <div class="menu-item <?= $current_page == 'upload.php' ? 'active' : '' ?>">
-                <a href="upload.php" data-title="Upload Data">
+                <a href="#upload" data-title="Upload Data" data-page="upload" onclick="loadPage('upload')">
                     <span class="menu-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
                     <span class="menu-text">Upload Data</span>
                 </a>
             </div>
             <div class="menu-item <?= $current_page == 'cabang.php' ? 'active' : '' ?>">
-                <a href="cabang.php" data-title="Kelola Cabang">
+                <a href="#cabang" data-title="Kelola Cabang" data-page="cabang" onclick="loadPage('cabang')">
                     <span class="menu-icon"><i class="fa-solid fa-building"></i></span>
                     <span class="menu-text">Kelola Cabang</span>
                 </a>
             </div>
             <?php if (hasRole('admin')): ?>
             <div class="menu-item <?= $current_page == 'manage-users.php' ? 'active' : '' ?>">
-                <a href="manage-users.php" data-title="Kelola Pengguna">
+                <a href="#manage-users" data-title="Kelola Pengguna" data-page="manage-users" onclick="loadPage('manage-users')">
                     <span class="menu-icon"><i class="fa-solid fa-users"></i></span>
                     <span class="menu-text">Kelola Pengguna</span>
                 </a>

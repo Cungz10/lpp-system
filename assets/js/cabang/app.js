@@ -4,8 +4,14 @@
  * (mengganti inline onclick="return confirm(...)")
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+function initCabangPage() {
+    if (!document.querySelector('a.btn-danger[href*="delete="]')) return;
     initDeleteConfirm();
+}
+
+document.addEventListener('DOMContentLoaded', initCabangPage);
+window.addEventListener('lpp:page-loaded', e => {
+    if (e.detail?.page === 'cabang') initCabangPage();
 });
 
 function initDeleteConfirm() {

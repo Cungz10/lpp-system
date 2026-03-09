@@ -16,10 +16,22 @@ import { showLoading, hideLoading, showError,
 
 // ── Init ─────────────────────────────────────────────────────────
 
-document.addEventListener('DOMContentLoaded', async () => {
+let __analisisInitDone = false;
+
+async function initAnalisisPage() {
+    if (!document.getElementById('cabang_id') || __analisisInitDone) return;
+    __analisisInitDone = true;
     initColumnPanel();
     registerEvents();
     await bootstrap();
+}
+
+document.addEventListener('DOMContentLoaded', () => { initAnalisisPage(); });
+window.addEventListener('lpp:page-loaded', e => {
+    if (e.detail?.page === 'analisis') {
+        __analisisInitDone = false;
+        initAnalisisPage();
+    }
 });
 
 async function bootstrap() {

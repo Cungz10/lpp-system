@@ -64,18 +64,11 @@ $users_result = $conn->query($users_query);
 $users = $users_result->fetch_all(MYSQLI_ASSOC);
 
 $page_title = 'Kelola Pengguna - LPP System';
+if (!defined('LPP_PARTIAL')) {
+    require_once __DIR__ . '/includes/header.php';
+}
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $page_title ?></title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <style>
+<style>
         .modal {
             display: none;
             position: fixed;
@@ -457,7 +450,5 @@ $page_title = 'Kelola Pengguna - LPP System';
         </div>
     </div>
 
-    <script type="module" src="assets/js/manage-users/app.js"></script>
-    <?php include __DIR__ . '/includes/footer.php'; ?>
-</body>
-</html>
+<script type="module" src="assets/js/manage-users/app.js"></script>
+<?php if (!defined('LPP_PARTIAL')) { require_once __DIR__ . '/includes/footer.php'; } ?>

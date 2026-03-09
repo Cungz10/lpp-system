@@ -3,9 +3,15 @@
  * Handles mode switching (Antar Cabang / Per Periode)
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+function initComparisonPage() {
+    if (!document.getElementById('comparisonForm')) return;
     initModeSelector();
     initFormAutoSubmit();
+}
+
+document.addEventListener('DOMContentLoaded', initComparisonPage);
+window.addEventListener('lpp:page-loaded', e => {
+    if (e.detail?.page === 'comparison') initComparisonPage();
 });
 
 // ── Mode selector ────────────────────────────────────────────────

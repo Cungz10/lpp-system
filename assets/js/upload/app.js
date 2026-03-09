@@ -5,9 +5,15 @@
 import { initFileUpload }  from './fileUpload.js';
 import { deleteUpload }    from './deleteUpload.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+function initUploadPage() {
+    if (!document.getElementById('uploadForm')) return;
     initFileUpload();
     initFormSubmitState();
+}
+
+document.addEventListener('DOMContentLoaded', initUploadPage);
+window.addEventListener('lpp:page-loaded', e => {
+    if (e.detail?.page === 'upload') initUploadPage();
 });
 
 // ── Disable tombol saat form submit ──────────────────────────────

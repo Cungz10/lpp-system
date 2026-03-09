@@ -209,7 +209,9 @@ $page_title = 'Upload Data - LPP Dashboard';
 $navbar_title = '📤 Upload Data LPP';
 
 // Include header dengan navbar dan menu-tabs
-require_once __DIR__ . '/includes/header.php';
+if (!defined('LPP_PARTIAL')) {
+    require_once __DIR__ . '/includes/header.php';
+}
 ?>
         
         <!-- Alert Messages -->
@@ -340,4 +342,4 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     </div>
 <script type="module" src="assets/js/upload/app.js"></script>
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+<?php if (!defined('LPP_PARTIAL')) { require_once __DIR__ . '/includes/footer.php'; } ?>
