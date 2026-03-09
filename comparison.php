@@ -194,7 +194,9 @@ $rankings = [
     'saldo_akhir' => rankByField($comparison_data, 'total_saldo_akhir'),
 ];
 
-require_once __DIR__ . '/includes/header.php';
+if (!defined('LPP_PARTIAL')) {
+    require_once __DIR__ . '/includes/header.php';
+}
 ?>
 
         <div class="control-panel">
@@ -456,5 +458,5 @@ require_once __DIR__ . '/includes/header.php';
         </div>
 
 <script type="module" src="assets/js/comparison/app.js"></script>
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+<?php if (!defined('LPP_PARTIAL')) { require_once __DIR__ . '/includes/footer.php'; } ?>
 

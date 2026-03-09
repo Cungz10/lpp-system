@@ -3,9 +3,15 @@
  * Modal: add user (open, close, click-outside)
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+function initManageUsersPage() {
+    if (!document.getElementById('addUserModal')) return;
     initModal();
     initDeleteConfirm();
+}
+
+document.addEventListener('DOMContentLoaded', initManageUsersPage);
+window.addEventListener('lpp:page-loaded', e => {
+    if (e.detail?.page === 'manage-users') initManageUsersPage();
 });
 
 // ── Modal ────────────────────────────────────────────────────────
